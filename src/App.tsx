@@ -114,7 +114,7 @@ function PainelHero() {
   return (
     <figure
       aria-label="Exemplo de painel de gestão de um pequeno comércio"
-      className="border border-linha bg-noite-2"
+      className="w-full border border-linha bg-noite-2 shadow-[0_24px_60px_rgba(0,0,0,0.35)]"
     >
       <div className="flex items-center gap-3 border-b border-linha px-4 py-3">
         <span aria-hidden="true" className="flex gap-1.5">
@@ -122,17 +122,34 @@ function PainelHero() {
           <span className="h-2.5 w-2.5 rounded-full bg-linha" />
           <span className="h-2.5 w-2.5 rounded-full bg-linha" />
         </span>
-        <span className="truncate text-xs text-nevoa">
-          painel do seu comércio
+        <span className="min-w-0 flex-1 truncate border border-linha px-3 py-1 text-xs text-nevoa">
+          painel.seucomercio.com.br
         </span>
       </div>
-      <figcaption className="border-b border-linha px-5 py-4">
-        <span className="block text-xs tracking-widest text-nevoa uppercase">
-          Bom dia
+      <figcaption className="flex items-end justify-between gap-4 border-b border-linha px-5 py-5">
+        <span>
+          <span className="block text-xs tracking-widest text-nevoa uppercase">
+            Bom dia
+          </span>
+          <span className="mt-1 block text-xl font-bold">
+            O que precisa da sua atenção hoje
+          </span>
         </span>
-        <span className="mt-1 block text-lg font-bold">
-          O que precisa da sua atenção hoje
-        </span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 96 36"
+          className="hidden h-9 w-24 shrink-0 sm:block"
+        >
+          <polyline
+            points="2,30 18,26 34,28 50,18 66,20 82,10 94,6"
+            fill="none"
+            stroke="var(--color-menta)"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+          <circle cx="94" cy="6" r="3" fill="var(--color-ambar)" />
+        </svg>
       </figcaption>
       <ul>
         {LINHAS_PAINEL.map((linha, indice) => (
@@ -165,25 +182,25 @@ function PainelHero() {
 
 function Hero() {
   return (
-    <section id="inicio" className="mx-auto max-w-6xl px-5 pt-14 pb-16 sm:px-8 lg:pt-20">
-      <div className="grid items-center gap-12 lg:grid-cols-2">
+    <section id="inicio" className="mx-auto max-w-6xl px-5 pt-14 pb-16 sm:px-8 lg:pt-24 lg:pb-20">
+      <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
         <div>
           <p className="text-sm font-bold tracking-widest text-menta uppercase">
             Sistemas · Sites · Automações
           </p>
-          <h1 className="mt-4 text-4xl leading-tight font-extrabold tracking-tight sm:text-5xl">
+          <h1 className="mt-4 text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
             Ferramentas sob medida para organizar o seu comércio
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-nevoa">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-nevoa lg:text-xl">
             Estoque, agendamento e vendas fora do caderno e da cabeça:
             sistemas pequenos, feitos para a rotina de quem toca um pequeno
             comércio, sem complicação e sem linguagem técnica.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-9 flex flex-wrap items-center gap-4">
             <BotaoOrcamento />
             <a
               href="#servicos"
-              className="border-b-2 border-menta pb-0.5 font-bold text-gelo transition-colors hover:text-menta"
+              className="inline-block rounded-sm border border-linha px-5 py-3 text-base font-bold text-gelo transition-colors hover:border-menta hover:text-menta"
             >
               Ver serviços
             </a>
