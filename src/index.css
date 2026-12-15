@@ -37,28 +37,9 @@ section[id] {
   scroll-margin-top: 5.5rem;
 }
 
-/* Entrada discreta das linhas do painel do hero */
-@keyframes painel-entra {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.painel-linha {
-  animation: painel-entra 0.5s ease-out both;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .painel-linha {
-    animation: none;
-  }
 }

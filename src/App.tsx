@@ -1,3 +1,5 @@
+import heroImagem from "./assets/hero";
+
 const INSTAGRAM_URL = "https://www.instagram.com/waldeci.dev";
 
 /** Símbolo W da marca: última haste sobe em menta, ponto âmbar no topo. */
@@ -83,149 +85,65 @@ function Cabecalho() {
   );
 }
 
-type LinhaPainel = {
-  rotulo: string;
-  detalhe: string;
-  estado: string;
-  destaque?: boolean;
-};
-
-const LINHAS_PAINEL: LinhaPainel[] = [
-  {
-    rotulo: "Estoque",
-    detalhe: "Itens perto de acabar, com sugestão do que comprar",
-    estado: "precisa comprar",
-    destaque: true,
-  },
-  {
-    rotulo: "Agendamentos",
-    detalhe: "Horários do dia, sem depender de mensagem solta",
-    estado: "hoje",
-  },
-  {
-    rotulo: "Vendas",
-    detalhe: "O que saiu e o que entrou, registrado no dia",
-    estado: "em dia",
-  },
-];
-
-/** Janela de navegador com o painel do comércio, a entrega em vez de um ícone genérico. */
-function PainelHero() {
-  return (
-    <figure
-      aria-label="Exemplo de painel de gestão de um pequeno comércio"
-      className="w-full border border-linha bg-noite-2 shadow-[0_24px_60px_rgba(0,0,0,0.35)]"
-    >
-      <div className="flex items-center gap-3 border-b border-linha px-4 py-3">
-        <span aria-hidden="true" className="flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-linha" />
-          <span className="h-2.5 w-2.5 rounded-full bg-linha" />
-          <span className="h-2.5 w-2.5 rounded-full bg-linha" />
-        </span>
-        <span className="min-w-0 flex-1 truncate border border-linha px-3 py-1 text-xs text-nevoa">
-          painel.seucomercio.com.br
-        </span>
-      </div>
-      <figcaption className="flex items-end justify-between gap-4 border-b border-linha px-5 py-5 md:px-4 md:py-4 lg:px-5 lg:py-5">
-        <span>
-          <span className="block text-xs tracking-widest text-nevoa uppercase">
-            Bom dia
-          </span>
-          <span className="mt-1 block text-xl font-bold md:text-lg lg:text-xl">
-            O que precisa da sua atenção hoje
-          </span>
-        </span>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 96 36"
-          className="hidden h-9 w-24 shrink-0 sm:block"
-        >
-          <polyline
-            points="2,30 18,26 34,28 50,18 66,20 82,10 94,6"
-            fill="none"
-            stroke="var(--color-menta)"
-            strokeWidth="2.5"
-            strokeLinejoin="round"
-            strokeLinecap="round"
-          />
-          <circle cx="94" cy="6" r="3" fill="var(--color-ambar)" />
-        </svg>
-      </figcaption>
-      <ul>
-        {LINHAS_PAINEL.map((linha, indice) => (
-          <li
-            key={linha.rotulo}
-            className="painel-linha flex items-baseline justify-between gap-4 border-b border-linha px-5 py-4 last:border-b-0 md:px-4 md:py-3.5 lg:px-5 lg:py-4"
-            style={{ animationDelay: `${indice * 140}ms` }}
-          >
-            <span>
-              <span className="block font-bold">{linha.rotulo}</span>
-              <span className="mt-0.5 block text-sm text-nevoa">
-                {linha.detalhe}
-              </span>
-            </span>
-            <span
-              className={
-                linha.destaque
-                  ? "shrink-0 text-sm font-bold text-menta"
-                  : "shrink-0 text-sm text-nevoa"
-              }
-            >
-              {linha.estado}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </figure>
-  );
-}
-
 function Hero() {
   return (
-    <section id="inicio" className="mx-auto max-w-6xl px-5 pt-14 pb-16 sm:px-8 md:pt-16 lg:pt-24 lg:pb-20">
-      <div className="grid items-center gap-12 md:grid-cols-[1.05fr_0.95fr] md:gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-        <div>
-          <p className="text-sm font-bold tracking-widest text-menta uppercase">
-            Sistemas · Sites · Automações
-          </p>
-          <h1 className="mt-4 text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl md:text-[2.65rem] lg:text-6xl">
-            Ferramentas sob medida para organizar o seu comércio
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-nevoa md:text-base lg:text-xl">
-            Estoque, agendamento e vendas fora do caderno e da cabeça:
-            sistemas pequenos, feitos para a rotina de quem toca um pequeno
-            comércio, sem complicação e sem linguagem técnica.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <BotaoOrcamento />
-            <a
-              href="#servicos"
-              className="inline-block rounded-sm border border-linha px-5 py-3 text-base font-bold text-gelo transition-colors hover:border-menta hover:text-menta"
-            >
-              Ver serviços
-            </a>
-          </div>
+    <section id="inicio" className="relative overflow-hidden border-b border-linha">
+      <img
+        src={heroImagem}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover object-[center_30%] opacity-70 md:opacity-100"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,18,32,0.72),rgba(11,18,32,0.45)_45%,rgba(11,18,32,0.88))]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_center,rgba(11,18,32,0.78),rgba(11,18,32,0.25)_70%,transparent)]"
+      />
+      <div className="relative mx-auto flex min-h-[34rem] max-w-6xl flex-col items-center justify-center px-5 pt-20 pb-24 text-center sm:px-8 md:min-h-[40rem] lg:pt-24">
+        <p className="text-sm font-bold tracking-widest text-menta uppercase">
+          Sistemas · Sites · Automações
+        </p>
+        <h1 className="mt-5 max-w-4xl text-4xl leading-[1.04] font-extrabold tracking-tight text-balance sm:text-5xl md:text-6xl lg:text-7xl">
+          Ferramentas sob medida para{" "}
+          <span className="text-menta">organizar</span> o seu comércio
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#c9d6e4] lg:text-xl">
+          Estoque, agendamento e vendas sob controle, sem caderno e sem
+          mensagem solta. Feito para a rotina real do pequeno comércio.
+        </p>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <BotaoOrcamento />
+          <a
+            href="#servicos"
+            className="inline-block rounded-sm border border-gelo/40 bg-noite/60 px-5 py-3 text-base font-bold text-gelo transition-colors hover:border-menta hover:text-menta"
+          >
+            Ver serviços
+          </a>
         </div>
-        <PainelHero />
       </div>
-      <ul className="mt-16 grid gap-6 border-t border-linha pt-8 text-sm text-nevoa sm:grid-cols-3">
-        <li>
-          <strong className="block text-base text-gelo">
-            Atendimento direto
-          </strong>
-          Quem conversa com você é quem desenvolve o projeto.
-        </li>
-        <li>
-          <strong className="block text-base text-gelo">Sem jargão</strong>
-          A conversa é sobre a sua rotina, não sobre tecnologia.
-        </li>
-        <li>
-          <strong className="block text-base text-gelo">
-            Feito para a rotina real
-          </strong>
-          Ferramentas que funcionam mesmo quando nem tudo está atualizado.
-        </li>
-      </ul>
+      <div className="relative border-t border-linha bg-noite/85">
+        <ul className="mx-auto grid max-w-6xl gap-6 px-5 py-8 text-sm text-nevoa sm:grid-cols-3 sm:px-8">
+          <li>
+            <strong className="block text-base text-gelo">
+              Atendimento direto
+            </strong>
+            Quem conversa com você é quem desenvolve o projeto.
+          </li>
+          <li>
+            <strong className="block text-base text-gelo">Sem jargão</strong>
+            A conversa é sobre a sua rotina, não sobre tecnologia.
+          </li>
+          <li>
+            <strong className="block text-base text-gelo">
+              Feito para a rotina real
+            </strong>
+            Ferramentas que funcionam mesmo quando nem tudo está atualizado.
+          </li>
+        </ul>
+      </div>
     </section>
   );
 }
