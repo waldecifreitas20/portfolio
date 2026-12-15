@@ -126,12 +126,12 @@ function PainelHero() {
           painel.seucomercio.com.br
         </span>
       </div>
-      <figcaption className="flex items-end justify-between gap-4 border-b border-linha px-5 py-5">
+      <figcaption className="flex items-end justify-between gap-4 border-b border-linha px-5 py-5 md:px-4 md:py-4 lg:px-5 lg:py-5">
         <span>
           <span className="block text-xs tracking-widest text-nevoa uppercase">
             Bom dia
           </span>
-          <span className="mt-1 block text-xl font-bold">
+          <span className="mt-1 block text-xl font-bold md:text-lg lg:text-xl">
             O que precisa da sua atenção hoje
           </span>
         </span>
@@ -155,7 +155,7 @@ function PainelHero() {
         {LINHAS_PAINEL.map((linha, indice) => (
           <li
             key={linha.rotulo}
-            className="painel-linha flex items-baseline justify-between gap-4 border-b border-linha px-5 py-4 last:border-b-0"
+            className="painel-linha flex items-baseline justify-between gap-4 border-b border-linha px-5 py-4 last:border-b-0 md:px-4 md:py-3.5 lg:px-5 lg:py-4"
             style={{ animationDelay: `${indice * 140}ms` }}
           >
             <span>
@@ -182,16 +182,16 @@ function PainelHero() {
 
 function Hero() {
   return (
-    <section id="inicio" className="mx-auto max-w-6xl px-5 pt-14 pb-16 sm:px-8 lg:pt-24 lg:pb-20">
-      <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+    <section id="inicio" className="mx-auto max-w-6xl px-5 pt-14 pb-16 sm:px-8 md:pt-16 lg:pt-24 lg:pb-20">
+      <div className="grid items-center gap-12 md:grid-cols-[1.05fr_0.95fr] md:gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
         <div>
           <p className="text-sm font-bold tracking-widest text-menta uppercase">
             Sistemas · Sites · Automações
           </p>
-          <h1 className="mt-4 text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+          <h1 className="mt-4 text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl md:text-[2.65rem] lg:text-6xl">
             Ferramentas sob medida para organizar o seu comércio
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-nevoa lg:text-xl">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-nevoa md:text-base lg:text-xl">
             Estoque, agendamento e vendas fora do caderno e da cabeça:
             sistemas pequenos, feitos para a rotina de quem toca um pequeno
             comércio, sem complicação e sem linguagem técnica.
