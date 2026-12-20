@@ -128,7 +128,7 @@ function Hero() {
           waldeci.dev
         </p>
         <h1 className="mt-5 max-w-5xl text-4xl leading-[1.04] font-extrabold tracking-tight text-balance sm:text-5xl md:text-6xl lg:text-7xl">
-          Sistemas de agendamento e estoque para pequenos comércios
+          Sistemas para organizar seu comércio
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#c9d6e4] lg:text-xl">
           Organize seus horários e suas mercadorias em um só lugar, sem
