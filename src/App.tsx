@@ -1,15 +1,17 @@
 import {
   Boxes,
+  Briefcase,
   CalendarCheck,
+  Cpu,
   CreditCard,
-  MessageCircle,
+  LayoutGrid,
+  Mail,
   Plug,
   Rocket,
   TrendingUp,
 } from "lucide-react";
 import heroImagem from "./assets/hero";
 import projetosJson from "./data/projects.json";
-import tecnologiasJson from "./data/technologies.json";
 
 const WHATSAPP_URL =
   "https://wa.me/5547991957764?text=Ol%C3%A1%21%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20um%20sistema%20para%20o%20meu%20neg%C3%B3cio.";
@@ -46,6 +48,29 @@ function SimboloW({ className = "h-7 w-9" }: { className?: string }) {
   );
 }
 
+/** Logo original do WhatsApp (glifo Simple Icons), na cor do texto. */
+function IconeWhatsApp({
+  size = 24,
+  className,
+}: {
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+    </svg>
+  );
+}
+
 function BotaoWhatsApp({ children = "Falar no WhatsApp" }: { children?: string }) {
   return (
     <a
@@ -54,7 +79,7 @@ function BotaoWhatsApp({ children = "Falar no WhatsApp" }: { children?: string }
       rel="noreferrer"
       className="inline-flex items-center gap-2 rounded-sm bg-ambar px-5 py-3 text-base font-bold text-noite transition-colors hover:bg-gelo"
     >
-      <MessageCircle aria-hidden="true" size={20} />
+      <IconeWhatsApp size={20} />
       {children}
     </a>
   );
@@ -89,7 +114,7 @@ function Cabecalho() {
         </a>
         <nav
           aria-label="Seções da página"
-          className="order-3 flex w-full items-center gap-5 overflow-x-auto pb-1 md:order-2 md:w-auto md:gap-7 md:overflow-visible md:pb-0"
+          className="order-3 hidden items-center gap-7 md:order-2 md:flex"
         >
           {links.map((link) => (
             <a
@@ -103,6 +128,37 @@ function Cabecalho() {
         </nav>
       </div>
     </header>
+  );
+}
+
+/** Menu inferior fixo, só no mobile: no desktop vale o menu do cabeçalho. */
+function MenuMobile() {
+  const links = [
+    { href: "#servicos", rotulo: "Serviços", Icone: Briefcase },
+    { href: "#projetos", rotulo: "Projetos", Icone: LayoutGrid },
+    { href: "#tecnologias", rotulo: "Tecnologias", Icone: Cpu },
+    { href: "#contato", rotulo: "Contato", Icone: Mail },
+  ];
+
+  return (
+    <nav
+      aria-label="Navegação inferior"
+      className="fixed inset-x-0 bottom-0 z-20 border-t border-linha bg-noite/95 pb-[env(safe-area-inset-bottom)] md:hidden"
+    >
+      <ul className="grid grid-cols-4">
+        {links.map(({ href, rotulo, Icone }) => (
+          <li key={href}>
+            <a
+              href={href}
+              className="flex min-h-14 flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-bold text-nevoa transition-colors hover:text-gelo active:text-menta motion-reduce:transition-none"
+            >
+              <Icone aria-hidden="true" size={22} className="text-menta" />
+              {rotulo}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 
@@ -262,7 +318,7 @@ const SERVICOS_SECUNDARIOS = [
     titulo: "Botões de WhatsApp e Instagram",
     texto:
       "Coloco links diretos para o cliente chamar você no WhatsApp ou abrir seu Instagram com um toque.",
-    Icone: MessageCircle,
+    Icone: IconeWhatsApp,
   },
 ];
 
@@ -281,7 +337,9 @@ function ServicosSecundarios() {
         <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICOS_SECUNDARIOS.map(({ titulo, texto, Icone }) => (
             <article key={titulo} className="border-t border-linha pt-5">
-              <Icone aria-hidden="true" size={22} className="text-menta" />
+              <span aria-hidden="true" className="block text-menta">
+                <Icone size={22} />
+              </span>
               <h3 className="mt-3 text-lg font-bold">{titulo}</h3>
               <p className="mt-2 text-sm leading-relaxed text-nevoa">{texto}</p>
             </article>
@@ -428,18 +486,35 @@ function Sobre() {
   );
 }
 
+/**
+ * Lista exibida na seção Tecnologias. Fica aqui, e não em
+ * src/data/technologies.json, porque os ids daquele arquivo são
+ * referenciados pelos projetos (technologiesId) e não devem mudar.
+ */
+const TECNOLOGIAS = [
+  "React",
+  "TypeScript",
+  "JavaScript",
+  ".NET",
+  "Node",
+  "PostgreSQL",
+  "Mongo",
+  "Express",
+  "NestJS",
+];
+
 function Tecnologias() {
   return (
     <section id="tecnologias" className="border-t border-linha">
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-16">
         <TituloSecao titulo="Tecnologias" />
         <ul className="mt-8 flex flex-wrap gap-2.5">
-          {tecnologiasJson.technologies.map((tecnologia) => (
+          {TECNOLOGIAS.map((tecnologia) => (
             <li
-              key={tecnologia.id}
+              key={tecnologia}
               className="rounded-sm border border-linha px-3 py-1.5 text-sm text-nevoa"
             >
-              {tecnologia.name}
+              {tecnologia}
             </li>
           ))}
         </ul>
@@ -475,7 +550,7 @@ function Rodape() {
 
   return (
     <footer className="border-t border-linha">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 pt-8 pb-28 text-sm text-nevoa sm:px-8 sm:pb-24">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 pt-8 pb-[calc(9rem+env(safe-area-inset-bottom))] text-sm text-nevoa sm:px-8 md:pb-24">
         <span className="flex items-center gap-3">
           <SimboloW className="h-5 w-7" />
           <span>
@@ -508,9 +583,9 @@ function BotaoFlutuanteWhatsApp() {
       target="_blank"
       rel="noreferrer"
       aria-label="Falar no WhatsApp"
-      className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-20 grid size-14 place-items-center rounded-full bg-menta text-noite shadow-lg shadow-black/40 transition-colors hover:bg-gelo"
+      className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 grid size-14 place-items-center rounded-full bg-menta text-noite shadow-lg shadow-black/40 transition-colors hover:bg-gelo motion-reduce:transition-none md:bottom-[max(1rem,env(safe-area-inset-bottom))]"
     >
-      <MessageCircle aria-hidden="true" size={28} />
+      <IconeWhatsApp size={28} />
     </a>
   );
 }
@@ -529,6 +604,7 @@ export default function App() {
         <Contato />
       </main>
       <Rodape />
+      <MenuMobile />
       <BotaoFlutuanteWhatsApp />
     </div>
   );
