@@ -34,7 +34,13 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 8.5rem;
+}
+
+@media (min-width: 48rem) {
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

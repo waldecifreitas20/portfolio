@@ -1,6 +1,21 @@
+import {
+  Boxes,
+  CalendarCheck,
+  CreditCard,
+  MessageCircle,
+  Plug,
+  Rocket,
+  TrendingUp,
+} from "lucide-react";
 import heroImagem from "./assets/hero";
+import projetosJson from "./data/projects.json";
+import tecnologiasJson from "./data/technologies.json";
 
+const WHATSAPP_URL =
+  "https://wa.me/5547991957764?text=Ol%C3%A1%21%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20um%20sistema%20para%20o%20meu%20neg%C3%B3cio.";
 const INSTAGRAM_URL = "https://www.instagram.com/waldeci.dev";
+const GITHUB_URL = "https://github.com/waldecifreitas20";
+const LINKEDIN_URL = "https://www.linkedin.com/in/waldeci-freitas21";
 
 /** Símbolo W da marca: última haste sobe em menta, ponto âmbar no topo. */
 function SimboloW({ className = "h-7 w-9" }: { className?: string }) {
@@ -31,14 +46,15 @@ function SimboloW({ className = "h-7 w-9" }: { className?: string }) {
   );
 }
 
-function BotaoOrcamento({ children = "Pedir orçamento" }: { children?: string }) {
+function BotaoWhatsApp({ children = "Falar no WhatsApp" }: { children?: string }) {
   return (
     <a
-      href={INSTAGRAM_URL}
+      href={WHATSAPP_URL}
       target="_blank"
       rel="noreferrer"
-      className="inline-block rounded-sm bg-ambar px-5 py-3 text-base font-bold text-noite transition-colors hover:bg-gelo"
+      className="inline-flex items-center gap-2 rounded-sm bg-ambar px-5 py-3 text-base font-bold text-noite transition-colors hover:bg-gelo"
     >
+      <MessageCircle aria-hidden="true" size={20} />
       {children}
     </a>
   );
@@ -46,40 +62,45 @@ function BotaoOrcamento({ children = "Pedir orçamento" }: { children?: string }
 
 function Cabecalho() {
   const links = [
+    { href: "#inicio", rotulo: "Início" },
     { href: "#servicos", rotulo: "Serviços" },
     { href: "#projetos", rotulo: "Projetos" },
-    { href: "#processo", rotulo: "Processo" },
-    { href: "#perguntas", rotulo: "Perguntas" },
+    { href: "#sobre", rotulo: "Sobre" },
+    { href: "#tecnologias", rotulo: "Tecnologias" },
+    { href: "#contato", rotulo: "Contato" },
   ];
 
   return (
     <header className="sticky top-0 z-10 border-b border-linha bg-noite/95">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-4 sm:px-8">
         <a href="#inicio" className="flex items-center gap-3">
           <SimboloW />
           <span className="text-lg font-bold tracking-tight">
             waldeci<span className="text-menta">.dev</span>
           </span>
         </a>
-        <nav aria-label="Seções da página" className="hidden items-center gap-7 md:flex">
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="rounded-sm bg-ambar px-4 py-2 text-sm font-bold text-noite transition-colors hover:bg-gelo md:order-3"
+        >
+          Falar no WhatsApp
+        </a>
+        <nav
+          aria-label="Seções da página"
+          className="order-3 flex w-full items-center gap-5 overflow-x-auto pb-1 md:order-2 md:w-auto md:gap-7 md:overflow-visible md:pb-0"
+        >
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-nevoa transition-colors hover:text-gelo"
+              className="shrink-0 text-sm text-nevoa transition-colors hover:text-gelo"
             >
               {link.rotulo}
             </a>
           ))}
         </nav>
-        <a
-          href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="rounded-sm bg-ambar px-4 py-2 text-sm font-bold text-noite transition-colors hover:bg-gelo"
-        >
-          Pedir orçamento
-        </a>
       </div>
     </header>
   );
@@ -104,23 +125,22 @@ function Hero() {
       />
       <div className="relative mx-auto flex min-h-[34rem] max-w-6xl flex-col items-center justify-center px-5 pt-20 pb-24 text-center sm:px-8 md:min-h-[40rem] lg:pt-24">
         <p className="text-sm font-bold tracking-widest text-menta uppercase">
-          Sistemas · Sites · Automações
+          waldeci.dev
         </p>
-        <h1 className="mt-5 max-w-4xl text-4xl leading-[1.04] font-extrabold tracking-tight text-balance sm:text-5xl md:text-6xl lg:text-7xl">
-          Ferramentas sob medida para{" "}
-          <span className="text-menta">organizar</span> o seu comércio
+        <h1 className="mt-5 max-w-5xl text-4xl leading-[1.04] font-extrabold tracking-tight text-balance sm:text-5xl md:text-6xl lg:text-7xl">
+          Sistemas para organizar seu comércio
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#c9d6e4] lg:text-xl">
-          Estoque, agendamento e vendas sob controle, sem caderno e sem
-          mensagem solta. Feito para a rotina real do pequeno comércio.
+          Organize seus horários e suas mercadorias em um só lugar, sem
+          depender de caderno ou planilha.
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <BotaoOrcamento />
+          <BotaoWhatsApp />
           <a
-            href="#servicos"
+            href="#projetos"
             className="inline-block rounded-sm border border-gelo/40 bg-noite/60 px-5 py-3 text-base font-bold text-gelo transition-colors hover:border-menta hover:text-menta"
           >
-            Ver serviços
+            Ver projetos
           </a>
         </div>
       </div>
@@ -153,16 +173,20 @@ function TituloSecao({
   titulo,
   texto,
 }: {
-  rotulo: string;
+  rotulo?: string;
   titulo: string;
   texto?: string;
 }) {
   return (
     <div className="max-w-2xl">
-      <p className="text-sm font-bold tracking-widest text-menta uppercase">
-        {rotulo}
-      </p>
-      <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+      {rotulo ? (
+        <p className="text-sm font-bold tracking-widest text-menta uppercase">
+          {rotulo}
+        </p>
+      ) : null}
+      <h2
+        className={`${rotulo ? "mt-3 " : ""}text-3xl font-extrabold tracking-tight text-balance sm:text-4xl`}
+      >
         {titulo}
       </h2>
       {texto ? (
@@ -172,66 +196,35 @@ function TituloSecao({
   );
 }
 
-const SERVICOS = [
+const SERVICOS_PRINCIPAIS = [
   {
-    titulo: "Sistemas para o dia a dia do comércio",
+    titulo: "Sistema de agendamento",
     texto:
-      "Ferramentas pequenas e específicas para tirar a operação do caderno: você sabe o que tem, o que precisa comprar e como o dia está andando.",
-    itens: [
-      "Controle de estoque, com aviso do que está acabando",
-      "Agendamento, como o de uma barbearia ou salão",
-      "Controle de vendas, sem planilha improvisada",
-    ],
+      "Organize horários, clientes e profissionais em uma única agenda e evite marcações duplicadas. Ideal para barbearias, salões e consultórios.",
+    Icone: CalendarCheck,
   },
   {
-    titulo: "Sites e landing pages",
+    titulo: "Controle de estoque",
     texto:
-      "Uma página clara para o cliente encontrar o seu comércio, entender o que você faz e chamar no contato certo, sem depender só de rede social.",
-    itens: [
-      "Página de apresentação do comércio ou serviço",
-      "Landing page para uma campanha ou oferta específica",
-      "Contato direto, pensado para o celular",
-    ],
-  },
-  {
-    titulo: "Integrações e automações",
-    texto:
-      "Quando o problema é uma tarefa repetida ou duas ferramentas que não conversam, dá para resolver com uma integração pontual, sem trocar tudo.",
-    itens: [
-      "Integração com meios de pagamento",
-      "Ferramentas conectadas, sem digitar duas vezes",
-      "Agente de IA simples para uma tarefa específica",
-    ],
+      "Registre entradas e saídas, consulte quantidades e saiba quando repor cada produto.",
+    Icone: Boxes,
   },
 ];
 
-function Servicos() {
+function ServicosPrincipais() {
   return (
     <section id="servicos" className="border-t border-linha">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
-        <TituloSecao
-          rotulo="Serviços"
-          titulo="O que dá para construir para o seu comércio"
-          texto="Projetos de tamanho certo: nem um sistema gigante que demora um ano, nem uma gambiarra que quebra no primeiro mês."
-        />
-        <div className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-0">
-          {SERVICOS.map((servico) => (
+        <TituloSecao rotulo="Serviços" titulo="O que eu desenvolvo" />
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {SERVICOS_PRINCIPAIS.map(({ titulo, texto, Icone }) => (
             <article
-              key={servico.titulo}
-              className="border-t-2 border-menta pt-6 lg:border-t-0 lg:border-l lg:border-l-linha lg:px-8 lg:pt-0 lg:first:border-l-0 lg:first:pl-0"
+              key={titulo}
+              className="rounded-sm border border-linha border-t-2 border-t-menta bg-noite-2 p-6 sm:p-8"
             >
-              <h3 className="text-xl font-bold">{servico.titulo}</h3>
-              <p className="mt-3 leading-relaxed text-nevoa">{servico.texto}</p>
-              <ul className="mt-5 space-y-2.5 text-sm">
-                {servico.itens.map((item) => (
-                  <li key={item} className="flex gap-2.5">
-                    <span aria-hidden="true" className="font-bold text-menta">
-                      —
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <Icone aria-hidden="true" size={36} className="text-menta" />
+              <h3 className="mt-5 text-2xl font-bold">{titulo}</h3>
+              <p className="mt-3 text-lg leading-relaxed text-nevoa">{texto}</p>
             </article>
           ))}
         </div>
@@ -240,209 +233,233 @@ function Servicos() {
   );
 }
 
-function ProjetoSigep() {
+const SERVICOS_SECUNDARIOS = [
+  {
+    titulo: "Pagamento online",
+    texto:
+      "Integro meios de pagamento ao site ou sistema que você já usa, para receber dos seus clientes pela internet.",
+    Icone: CreditCard,
+  },
+  {
+    titulo: "Integração entre sistemas",
+    texto:
+      "Conecto seu sistema a outras ferramentas por meio de APIs, para reduzir o trabalho manual.",
+    Icone: Plug,
+  },
+  {
+    titulo: "Publicação de sites e sistemas",
+    texto:
+      "Seu projeto está pronto, mas ainda não está no ar? Cuido da hospedagem, do domínio e da configuração.",
+    Icone: Rocket,
+  },
+  {
+    titulo: "Relatórios de acesso",
+    texto:
+      "Configuro Google Analytics e Microsoft Clarity para você ver quantas pessoas visitam seu site e o que fazem nele.",
+    Icone: TrendingUp,
+  },
+  {
+    titulo: "Botões de WhatsApp e Instagram",
+    texto:
+      "Coloco links diretos para o cliente chamar você no WhatsApp ou abrir seu Instagram com um toque.",
+    Icone: MessageCircle,
+  },
+];
+
+function ServicosSecundarios() {
+  return (
+    <section aria-labelledby="servicos-secundarios" className="border-t border-linha">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-16">
+        <div className="max-w-2xl">
+          <h2
+            id="servicos-secundarios"
+            className="text-2xl font-extrabold tracking-tight text-balance sm:text-3xl"
+          >
+            Já tem um site ou sistema? Eu também posso ajudar.
+          </h2>
+        </div>
+        <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICOS_SECUNDARIOS.map(({ titulo, texto, Icone }) => (
+            <article key={titulo} className="border-t border-linha pt-5">
+              <Icone aria-hidden="true" size={22} className="text-menta" />
+              <h3 className="mt-3 text-lg font-bold">{titulo}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-nevoa">{texto}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Projetos() {
   return (
     <section id="projetos" className="border-t border-linha bg-noite-2">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
-        <TituloSecao rotulo="Projeto em destaque" titulo="SIGEP, controle de estoque para pequeno comércio" />
-        <div className="mt-10 grid gap-10 lg:grid-cols-5">
-          <div className="lg:col-span-3">
-            <p className="text-lg leading-relaxed text-nevoa">
-              Um sistema em desenvolvimento para uma pequena empresa que
-              controlava o estoque de cabeça e no caderno. A ideia é simples:
-              saber o que precisa comprar, quanto comprar e por quanto vender,
-              a partir do custo de cada lote.
-            </p>
-            <p className="mt-4 leading-relaxed text-nevoa">
-              Como a rotina real não é perfeita, o sistema aceita atualização
-              manual e periódica, e não trava quando falta custo, lote ou
-              validade de um produto que já estava na prateleira.
-            </p>
-            <p className="mt-6 text-sm font-bold tracking-widest text-menta uppercase">
-              Em desenvolvimento
-            </p>
+        <TituloSecao titulo="Projetos" />
+
+        <article className="mt-12 border-t-2 border-menta pt-8">
+          <div className="grid gap-10 lg:grid-cols-5">
+            <div className="lg:col-span-3">
+              <h3 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+                SIGEP, controle de estoque para pequeno comércio
+              </h3>
+              <p className="mt-5 text-lg leading-relaxed text-nevoa">
+                Um sistema em desenvolvimento para uma pequena empresa que
+                controlava o estoque de cabeça e no caderno. A ideia é
+                simples: saber o que precisa comprar, quanto comprar e por
+                quanto vender, a partir do custo de cada lote.
+              </p>
+              <p className="mt-4 leading-relaxed text-nevoa">
+                Como a rotina real não é perfeita, o sistema aceita
+                atualização manual e periódica, e não trava quando falta
+                custo, lote ou validade de um produto que já estava na
+                prateleira.
+              </p>
+              <p className="mt-6 text-sm font-bold tracking-widest text-menta uppercase">
+                Em desenvolvimento
+              </p>
+            </div>
+            <dl className="lg:col-span-2">
+              {[
+                [
+                  "Painel",
+                  "O que precisa comprar e o que está vencendo, logo ao abrir.",
+                ],
+                [
+                  "Produtos",
+                  "Cadastro com variantes, preço de venda e margem desejada.",
+                ],
+                [
+                  "Estoque",
+                  "Lotes com custo e validade, contagem manual quando der.",
+                ],
+              ].map(([termo, descricao]) => (
+                <div
+                  key={termo}
+                  className="border-t border-linha py-4 first:border-t-0 first:pt-0"
+                >
+                  <dt className="font-bold">{termo}</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-nevoa">
+                    {descricao}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <dl className="lg:col-span-2">
-            {[
-              ["Painel", "O que precisa comprar e o que está vencendo, logo ao abrir."],
-              ["Produtos", "Cadastro com variantes, preço de venda e margem desejada."],
-              ["Estoque", "Lotes com custo e validade, contagem manual quando der."],
-            ].map(([termo, descricao]) => (
-              <div
-                key={termo}
-                className="border-t border-linha py-4 first:border-t-0 first:pt-0"
-              >
-                <dt className="font-bold">{termo}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-nevoa">
-                  {descricao}
-                </dd>
+        </article>
+
+        <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-6">
+          {projetosJson.projects.map((projeto) => (
+            <article
+              key={projeto.id}
+              className="flex flex-col overflow-hidden rounded-sm border border-linha bg-noite"
+            >
+              <img
+                src={projeto.thumbnailUrl}
+                alt={`Imagem do projeto ${projeto.name}`}
+                loading="lazy"
+                className="aspect-video w-full object-cover object-top"
+              />
+              <div className="flex grow flex-col p-6">
+                <p className="text-sm font-bold tracking-widest text-menta uppercase">
+                  {projeto.category.pt}
+                </p>
+                <h3 className="mt-2 text-xl font-bold">{projeto.name}</h3>
+                <p className="mt-3 grow text-sm leading-relaxed text-nevoa">
+                  {projeto.description.pt}
+                </p>
+                <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold">
+                  <a
+                    href={projeto.deployUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-gelo transition-colors hover:text-menta"
+                  >
+                    Ver Site
+                  </a>
+                  <a
+                    href={projeto.repositoryUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-gelo transition-colors hover:text-menta"
+                  >
+                    Código-Fonte
+                  </a>
+                </div>
               </div>
-            ))}
-          </dl>
+            </article>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-const PASSOS = [
-  {
-    titulo: "Conversa e entendimento",
-    texto:
-      "Você conta como o comércio funciona hoje e onde aperta. Sem compromisso e sem linguagem técnica.",
-  },
-  {
-    titulo: "Proposta clara",
-    texto:
-      "Escopo, prazo e preço fechados antes de começar, para não ter surpresa no meio do caminho.",
-  },
-  {
-    titulo: "Desenvolvimento com acompanhamento",
-    texto:
-      "Você vê o projeto andando e opina enquanto ele toma forma, não só no final.",
-  },
-  {
-    titulo: "Entrega e suporte",
-    texto:
-      "Entrega com explicação de uso e suporte depois, para a ferramenta entrar na rotina de verdade.",
-  },
-];
-
-function Processo() {
+function Sobre() {
   return (
-    <section id="processo" className="border-t border-linha">
+    <section id="sobre" className="border-t border-linha">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
-        <TituloSecao
-          rotulo="Processo"
-          titulo="Como um projeto acontece"
-          texto="Quatro passos, do primeiro contato à ferramenta funcionando no seu comércio."
-        />
-        <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {PASSOS.map((passo, indice) => (
-            <li key={passo.titulo} className="border-t border-linha pt-5">
-              <span className="text-sm font-bold text-menta">
-                {String(indice + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-2 text-lg font-bold">{passo.titulo}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-nevoa">
-                {passo.texto}
-              </p>
+        <TituloSecao titulo="Sobre mim" />
+        <div className="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed text-nevoa">
+          <p>
+            Sou desenvolvedor web full stack, formado em Sistemas de
+            Informação pela Universidade Federal do Pará (UFPA). Crio sistemas
+            de gerenciamento para pequenos comércios que querem sair do
+            caderno, das planilhas e das conversas perdidas no WhatsApp.
+          </p>
+          <p>
+            Trabalho principalmente com dois tipos de sistema: agendamento de
+            atendimentos, para barbearias, salões e consultórios, e controle
+            de estoque, para lojas que precisam saber o que entra, o que sai
+            e o que está acabando. Cada sistema é adaptado à rotina do seu
+            negócio e pensado para ser fácil de usar. Também integro
+            pagamentos online e outras ferramentas a sites e sistemas que já
+            existem.
+          </p>
+          <p>
+            Você fala diretamente comigo, do primeiro contato até o sistema no
+            ar. Me conte como funciona o seu comércio hoje e eu mostro o que
+            dá para melhorar.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Tecnologias() {
+  return (
+    <section id="tecnologias" className="border-t border-linha">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-16">
+        <TituloSecao titulo="Tecnologias" />
+        <ul className="mt-8 flex flex-wrap gap-2.5">
+          {tecnologiasJson.technologies.map((tecnologia) => (
+            <li
+              key={tecnologia.id}
+              className="rounded-sm border border-linha px-3 py-1.5 text-sm text-nevoa"
+            >
+              {tecnologia.name}
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );
 }
 
-function QuemAtende() {
+function Contato() {
   return (
-    <section className="border-t border-linha bg-noite-2">
+    <section id="contato" className="border-t border-linha bg-noite-2">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
-        <div className="grid gap-10 lg:grid-cols-5">
-          <div className="lg:col-span-3">
-            <TituloSecao
-              rotulo="Sobre a marca"
-              titulo="Quem atende é quem desenvolve"
-            />
-            <p className="mt-6 text-lg leading-relaxed text-nevoa">
-              A waldeci.dev é uma marca enxuta: quem responde a sua mensagem,
-              entende o problema e constrói a ferramenta é a mesma pessoa.
-              Isso encurta a conversa, evita telefone sem fio e faz o projeto
-              nascer do tamanho certo para um pequeno comércio.
-            </p>
-            <p className="mt-4 leading-relaxed text-nevoa">
-              Formação em Sistemas de Informação pela Universidade Federal do
-              Pará e experiência prática com sistemas de comércio, incluindo
-              o dia a dia de uma operação de vendas online.
-            </p>
-          </div>
-          <div className="lg:col-span-2 lg:pt-16">
-            <h3 className="text-sm font-bold tracking-widest text-nevoa uppercase">
-              Tecnologias do dia a dia
-            </h3>
-            <p className="mt-3 leading-relaxed text-nevoa">
-              React e TypeScript na tela, .NET e PostgreSQL por trás. Para o
-              cliente, o que importa é a ferramenta funcionar e continuar
-              funcionando.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const PERGUNTAS = [
-  {
-    pergunta: "Quanto custa um projeto?",
-    resposta:
-      "Depende do tamanho do que você precisa: uma landing page, um controle de estoque e uma integração são projetos bem diferentes. A conversa inicial e o orçamento não têm compromisso, e o preço é fechado na proposta, antes de começar.",
-  },
-  {
-    pergunta: "Quanto tempo demora?",
-    resposta:
-      "Ferramentas pequenas são justamente o foco: projetos de escopo enxuto, entregues em semanas, não em um ano. O prazo entra na proposta, junto com o que será entregue em cada etapa.",
-  },
-  {
-    pergunta: "Preciso ter tudo organizado antes de começar?",
-    resposta:
-      "Não. A maioria dos pequenos comércios começa com estoque na cabeça, preço no caderno e informação espalhada em mensagem. A ferramenta é pensada para essa realidade, inclusive para dados que faltam no começo.",
-  },
-  {
-    pergunta: "O atendimento é remoto?",
-    resposta:
-      "Sim. A conversa, o acompanhamento e a entrega acontecem online, pelo canal que for mais fácil para você, começando pelo direct do Instagram.",
-  },
-  {
-    pergunta: "E depois da entrega, tem suporte?",
-    resposta:
-      "Tem. A entrega inclui explicação de uso, e o suporte continua depois para ajustes e dúvidas do dia a dia. Se a ferramenta precisar crescer junto com o comércio, isso vira uma nova etapa, combinada antes.",
-  },
-];
-
-function Perguntas() {
-  return (
-    <section id="perguntas" className="border-t border-linha">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
-        <TituloSecao rotulo="Perguntas frequentes" titulo="Antes de pedir orçamento" />
-        <div className="mt-10 max-w-3xl">
-          {PERGUNTAS.map((item) => (
-            <details key={item.pergunta} className="group border-t border-linha last:border-b">
-              <summary className="flex cursor-pointer items-baseline justify-between gap-4 py-5 text-lg font-bold marker:content-none [&::-webkit-details-marker]:hidden">
-                {item.pergunta}
-                <span
-                  aria-hidden="true"
-                  className="shrink-0 font-bold text-menta transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="max-w-2xl pb-6 leading-relaxed text-nevoa">
-                {item.resposta}
-              </p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ChamadaFinal() {
-  return (
-    <section className="border-t border-linha bg-noite-2">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
-        <h2 className="max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Tem uma tarefa do seu comércio que vive no caderno?
+        <h2 className="max-w-2xl text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
+          Vamos organizar o seu negócio?
         </h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-nevoa">
-          Conta como funciona hoje pelo direct. Se fizer sentido construir
-          uma ferramenta para isso, você recebe uma proposta clara, sem
-          compromisso.
+          Me conte o que você precisa e eu respondo com os próximos passos.
         </p>
         <div className="mt-8">
-          <BotaoOrcamento>Chamar no direct</BotaoOrcamento>
+          <BotaoWhatsApp />
         </div>
       </div>
     </section>
@@ -450,26 +467,51 @@ function ChamadaFinal() {
 }
 
 function Rodape() {
+  const links = [
+    { href: GITHUB_URL, rotulo: "GitHub" },
+    { href: LINKEDIN_URL, rotulo: "LinkedIn" },
+    { href: INSTAGRAM_URL, rotulo: "@waldeci.dev" },
+  ];
+
   return (
     <footer className="border-t border-linha">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-nevoa sm:px-8">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 pt-8 pb-28 text-sm text-nevoa sm:px-8 sm:pb-24">
         <span className="flex items-center gap-3">
           <SimboloW className="h-5 w-7" />
           <span>
-            waldeci<span className="text-menta">.dev</span> — sistemas e sites
-            para pequenos comércios
+            waldeci<span className="text-menta">.dev</span> — sistemas de
+            agendamento e estoque para pequenos comércios
           </span>
         </span>
-        <a
-          href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="font-bold text-gelo transition-colors hover:text-menta"
-        >
-          @waldeci.dev
-        </a>
+        <nav aria-label="Redes e perfis" className="flex flex-wrap gap-x-6 gap-y-2">
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              className="font-bold text-gelo transition-colors hover:text-menta"
+            >
+              {link.rotulo}
+            </a>
+          ))}
+        </nav>
       </div>
     </footer>
+  );
+}
+
+function BotaoFlutuanteWhatsApp() {
+  return (
+    <a
+      href={WHATSAPP_URL}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Falar no WhatsApp"
+      className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-20 grid size-14 place-items-center rounded-full bg-menta text-noite shadow-lg shadow-black/40 transition-colors hover:bg-gelo"
+    >
+      <MessageCircle aria-hidden="true" size={28} />
+    </a>
   );
 }
 
@@ -479,14 +521,15 @@ export default function App() {
       <Cabecalho />
       <main>
         <Hero />
-        <Servicos />
-        <ProjetoSigep />
-        <Processo />
-        <QuemAtende />
-        <Perguntas />
-        <ChamadaFinal />
+        <ServicosPrincipais />
+        <ServicosSecundarios />
+        <Projetos />
+        <Sobre />
+        <Tecnologias />
+        <Contato />
       </main>
       <Rodape />
+      <BotaoFlutuanteWhatsApp />
     </div>
   );
 }
